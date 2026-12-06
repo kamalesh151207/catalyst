@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #030604;
+    color: #e2f5ea;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.echo-surface {
+  background: #07100a;
+  border: 1px solid rgba(34, 197, 94, 0.22);
+}
+
+.echo-glass {
+  background: rgba(6, 15, 9, 0.94);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.08);
+}
+
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbit-tilt-cw {
+  0% {
+    transform: rotateX(55deg) rotateY(-20deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(55deg) rotateY(-20deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbit-tilt-ccw {
+  0% {
+    transform: rotateX(-55deg) rotateY(20deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(-55deg) rotateY(20deg) rotateZ(0deg);
+  }
+}
+
+.animate-orbit-cw {
+  animation: orbit-cw 14s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-ccw 10s linear infinite;
+}
+
+.animate-orbit-fast-cw {
+  animation: orbit-cw 7s linear infinite;
+}
+
+.animate-orbit-tilt-cw {
+  animation: orbit-tilt-cw 9s linear infinite;
+}
+
+.animate-orbit-tilt-ccw {
+  animation: orbit-tilt-ccw 11s linear infinite;
+}
+
+/* Subtle green & black scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030604;
+}
+::-webkit-scrollbar-thumb {
+  background: #143321;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5134;
+}

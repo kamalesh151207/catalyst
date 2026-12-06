@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: echo_admin
+      POSTGRES_PASSWORD: echo_local_password
+      POSTGRES_DB: project_echo
+    ports:
+      - "5432:5432"
+    volumes:
+      - echo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U echo_admin -d project_echo"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      APP_ORIGIN: http://localhost:5173
+      DATABASE_URL: postgresql://echo_admin:echo_local_password@postgres:5432/project_echo
+      PGSSL_MODE: disable
+      COOKIE_SECURE: "false"
+      SESSION_SECRET: ${SESSION_SECRET:-replace-with-random-secret}
+      CSRF_SECRET: ${CSRF_SECRET:-replace-with-random-csrf}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      UPLOAD_DIR: /app/storage/uploads
+    ports:
+      - "4000:4000"
+    volumes:
+      - echo_uploads:/app/storage/uploads
+
+volumes:
+  echo_pgdata:
+  echo_uploads:
+
